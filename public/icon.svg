@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="sunGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fde68a"/>
+      <stop offset="100%" style="stop-color:#f59e0b"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background: dark rounded square -->
+  <rect width="512" height="512" rx="96" fill="#0d0d0f"/>
+
+  <!-- Subtle orbit ring -->
+  <circle cx="256" cy="256" r="168" fill="none" stroke="#2e2e38" stroke-width="1.5" stroke-dasharray="6 4"/>
+
+  <!-- Sun rays -->
+  <g transform="translate(256,256)" filter="url(#glow)">
+    <line x1="0" y1="-98" x2="0" y2="-82" stroke="#fde68a" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+    <line x1="0" y1="82" x2="0" y2="98" stroke="#fde68a" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+    <line x1="-98" y1="0" x2="-82" y2="0" stroke="#fde68a" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+    <line x1="82" y1="0" x2="98" y2="0" stroke="#fde68a" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+    <line x1="-69" y1="-69" x2="-58" y2="-58" stroke="#fde68a" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+    <line x1="58" y1="-58" x2="69" y2="-69" stroke="#fde68a" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+    <line x1="-69" y1="69" x2="-58" y2="58" stroke="#fde68a" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+    <line x1="58" y1="58" x2="69" y2="69" stroke="#fde68a" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+  </g>
+
+  <!-- Sun circle -->
+  <circle cx="256" cy="256" r="72" fill="url(#sunGrad)" opacity="0.15"/>
+  <circle cx="256" cy="256" r="60" fill="url(#sunGrad)" opacity="0.9"/>
+
+  <!-- "30" label on sun -->
+  <text x="256" y="273" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="42" font-weight="700" fill="#0d0d0f" letter-spacing="-2">30</text>
+
+  <!-- ── Orbit icons (8 evenly spaced, starting top = 270°, going clockwise) ── -->
+  <!-- Each at r=168 from center=256,256 -->
+  <!-- Angles: 270, 315, 0, 45, 90, 135, 180, 225 degrees -->
+
+  <!-- 1. Top (270°): Barbell — red bubble -->
+  <!-- pos: 256 + 168*cos(270°) = 256+0=256, 256 + 168*sin(270°) = 256-168=88 -->
+  <circle cx="256" cy="88" r="26" fill="#ef4444" opacity="0.9"/>
+  <!-- barbell icon -->
+  <g transform="translate(256,88)">
+    <rect x="-14" y="-3" width="28" height="6" rx="3" fill="white"/>
+    <rect x="-18" y="-8" width="6" height="16" rx="3" fill="white"/>
+    <rect x="12" y="-8" width="6" height="16" rx="3" fill="white"/>
+  </g>
+
+  <!-- 2. Top-right (315°): Briefcase — blue bubble -->
+  <!-- pos: 256 + 168*cos(315°) = 256+118.8=374.8, 256 + 168*sin(315°) = 256-118.8=137.2 -->
+  <circle cx="375" cy="137" r="26" fill="#3b82f6" opacity="0.9"/>
+  <g transform="translate(375,137)">
+    <!-- briefcase body -->
+    <rect x="-13" y="-7" width="26" height="18" rx="3" fill="white"/>
+    <!-- briefcase handle -->
+    <path d="M-6,-7 L-6,-12 Q-6,-15 0,-15 Q6,-15 6,-12 L6,-7" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- center divider -->
+    <line x1="-13" y1="2" x2="13" y2="2" stroke="#3b82f6" stroke-width="2"/>
+  </g>
+
+  <!-- 3. Right (0°): Running figure — teal bubble -->
+  <!-- pos: 256 + 168 = 424, 256 -->
+  <circle cx="424" cy="256" r="26" fill="#14b8a6" opacity="0.9"/>
+  <g transform="translate(424,256)">
+    <!-- head -->
+    <circle cx="3" cy="-14" r="5" fill="white"/>
+    <!-- body leaning forward -->
+    <line x1="3" y1="-9" x2="-2" y2="2" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- back leg -->
+    <line x1="-2" y1="2" x2="-9" y2="13" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- front leg -->
+    <line x1="-2" y1="2" x2="7" y2="12" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- back arm -->
+    <line x1="1" y1="-4" x2="-9" y2="-2" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- front arm -->
+    <line x1="1" y1="-4" x2="9" y2="3" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- 4. Bottom-right (45°): House — purple bubble -->
+  <!-- pos: 256 + 168*cos(45°) = 256+118.8=374.8, 256 + 168*sin(45°) = 256+118.8=374.8 -->
+  <circle cx="375" cy="375" r="26" fill="#a855f7" opacity="0.9"/>
+  <g transform="translate(375,375)">
+    <!-- roof -->
+    <polygon points="0,-15 -14,-2 14,-2" fill="white"/>
+    <!-- house body -->
+    <rect x="-10" y="-2" width="20" height="15" rx="1" fill="white"/>
+    <!-- door -->
+    <rect x="-4" y="4" width="8" height="9" rx="1" fill="#a855f7"/>
+  </g>
+
+  <!-- 5. Bottom (90°): Heart — pink bubble -->
+  <!-- pos: 256, 256+168=424 -->
+  <circle cx="256" cy="424" r="26" fill="#ec4899" opacity="0.9"/>
+  <g transform="translate(256,424)">
+    <path d="M0,11 C0,11 -16,-2 -16,-9 C-16,-15 -10,-18 -5,-15 C-3,-14 -1,-12 0,-10 C1,-12 3,-14 5,-15 C10,-18 16,-15 16,-9 C16,-2 0,11 0,11Z" fill="white"/>
+  </g>
+
+  <!-- 6. Bottom-left (135°): Airplane — amber bubble -->
+  <!-- pos: 256 - 118.8 = 137.2, 256 + 118.8 = 374.8 -->
+  <circle cx="137" cy="375" r="26" fill="#f59e0b" opacity="0.9"/>
+  <g transform="translate(137,375) rotate(-45)">
+    <!-- plane body -->
+    <ellipse cx="0" cy="0" rx="13" ry="4" fill="white"/>
+    <!-- nose -->
+    <path d="M13,0 L18,-3 L18,3 Z" fill="white"/>
+    <!-- main wing -->
+    <path d="M-2,-4 L-10,-16 L2,-12 Z" fill="white"/>
+    <path d="M-2,4 L-10,16 L2,12 Z" fill="white"/>
+    <!-- tail wing -->
+    <path d="M-10,-4 L-16,-10 L-8,-6 Z" fill="white"/>
+    <path d="M-10,4 L-16,10 L-8,6 Z" fill="white"/>
+  </g>
+
+  <!-- 7. Left (180°): Sun icon — yellow bubble -->
+  <!-- pos: 256-168=88, 256 -->
+  <circle cx="88" cy="256" r="26" fill="#eab308" opacity="0.9"/>
+  <g transform="translate(88,256)">
+    <circle cx="0" cy="0" r="8" fill="white"/>
+    <line x1="0" y1="-14" x2="0" y2="-10" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="0" y1="10" x2="0" y2="14" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="-14" y1="0" x2="-10" y2="0" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="10" y1="0" x2="14" y2="0" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="-10" y1="-10" x2="-7" y2="-7" stroke="white" stroke-width="2" stroke-linecap="round"/>
+    <line x1="7" y1="-7" x2="10" y2="-10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-10" y1="10" x2="-7" y2="7" stroke="white" stroke-width="2" stroke-linecap="round"/>
+    <line x1="7" y1="7" x2="10" y2="10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- 8. Top-left (225°): Palm tree — green bubble -->
+  <!-- pos: 256 - 118.8 = 137.2, 256 - 118.8 = 137.2 -->
+  <circle cx="137" cy="137" r="26" fill="#22c55e" opacity="0.9"/>
+  <g transform="translate(137,137)">
+    <!-- trunk -->
+    <path d="M0,14 Q2,4 1,-2" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <!-- left frond -->
+    <path d="M1,-2 Q-10,-10 -14,-6" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <!-- right frond -->
+    <path d="M1,-2 Q10,-12 14,-9" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <!-- center frond -->
+    <path d="M1,-2 Q0,-16 3,-18" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <!-- extra left frond -->
+    <path d="M1,-2 Q-6,-14 -4,-17" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <!-- extra right frond -->
+    <path d="M1,-2 Q8,-6 14,-3" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>
